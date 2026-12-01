@@ -1,0 +1,10 @@
+# Words specific to the Muted Forest theme (one per line).
+# cspell.config.yaml points here with addWords: true, so "Add to workspace dictionary" in VS Code appends here.
+aldrichtr
+Atkinson
+Hyperlegible
+Lustria
+obsidianmd
+oklch
+sidedock
+woff
