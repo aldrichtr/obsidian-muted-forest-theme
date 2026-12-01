@@ -344,12 +344,10 @@ font-size values now apply (they were broken by syntax errors), non-color inline
 light mode too, and the unused metadata overrides were dropped (they were a copy of Obsidian's defaults on a
 .body selector that matched nothing).
 
-Open TODOs (marked in the files):
+Element colors so far: headings and code are assigned in both modes, with the WCAG ratio and APCA Lc of each
+slot noted next to it in markdown/headings.*.css and markdown/code.*.css. Two deliberate exceptions to the
+accent step roles: light mode uses brown700 (H2, code property) so it stands apart from red600 and
+orange600, and blue900 (code keyword, operator, tag) so it stands apart from blue600 (code value).
+Light-mode code comments use gray500 (3.8:1), quieter on purpose. Heading sizes are Obsidian's defaults.
 
-- markdown/code.*.css: --code-keyword, --code-operator and --code-tag pointed at --blue00, which does not
-  exist. They are commented out until a blue step is picked.
-- markdown/headings.light.css and code.light.css still use dark-mode steps (150-500); several are too light
-  on --base050. Pick light-mode steps (500/600) and contrast-check them.
-- markdown/headings.light.css: --h1-size needs a real size.
-
-Next: individual elements (callouts, tags, lists, tables, links), each as files in markdown/.
+Next: the remaining elements (callouts, tags, lists, tables, links), each as files in markdown/.

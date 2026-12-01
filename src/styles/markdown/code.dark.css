@@ -1,15 +1,16 @@
 .theme-dark {
 
-  --code-comment:     var(--gray300);
-  --code-function:    var(--orange150);
-  --code-important:   var(--red400);
-  --code-property:    var(--yellow050);
-  --code-punctuation: var(--yellow200);
-  --code-string:      var(--green200);
-  --code-value:       var(--blue150);
+  /* Contrast on the code background (--base950): WCAG ratio / APCA Lc */
+  --code-comment:     var(--gray300);    /*  7.1:1 / Lc 52 */
+  --code-function:    var(--orange150);  /* 11.4:1 / Lc 77 */
+  --code-important:   var(--red150);     /* 11.3:1 / Lc 76 */
+  --code-property:    var(--yellow050);  /* 14.4:1 / Lc 92 */
+  --code-punctuation: var(--yellow200);  /*  9.8:1 / Lc 68 */
+  --code-string:      var(--green200);   /* 10.0:1 / Lc 69 */
+  --code-value:       var(--blue150);    /* 11.6:1 / Lc 78 */
 
-  /* TODO: these pointed at --blue00, which does not exist, so they rendered in the text color. */
-  /* --code-keyword:  var(--blue???); */
-  /* --code-operator: var(--blue???); */
-  /* --code-tag:      var(--blue???); */
+  /* blue050, not 100/200: those are too close to --code-value (blue150). */
+  --code-keyword:     var(--blue050);    /* 14.5:1 / Lc 92 */
+  --code-operator:    var(--blue050);
+  --code-tag:         var(--blue050);
 }

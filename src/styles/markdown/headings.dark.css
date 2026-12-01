@@ -1,9 +1,10 @@
 .theme-dark {
 
-  --h1-color: var(--red500);
-  --h2-color: var(--brown300);
-  --h3-color: var(--orange200);
-  --h4-color: var(--green150);
-  --h5-color: var(--purple150);
-  --h6-color: var(--orange200);
+  /* Contrast on the editor (--base975): WCAG ratio / APCA Lc */
+  --h1-color: var(--red200);     /* 10.2:1 / Lc 67 */
+  --h2-color: var(--brown300);   /*  7.6:1 / Lc 53 */
+  --h3-color: var(--orange200);  /* 10.2:1 / Lc 68 */
+  --h4-color: var(--green150);   /* 12.6:1 / Lc 79 */
+  --h5-color: var(--purple150);  /* 12.0:1 / Lc 77 */
+  --h6-color: var(--orange200);  /* 10.2:1 / Lc 68 */
 }

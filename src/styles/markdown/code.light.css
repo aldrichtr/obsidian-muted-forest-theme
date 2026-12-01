@@ -1,17 +1,15 @@
 .theme-light {
 
-  /* TODO: these are dark-mode steps (050-200); on --base050 they are too light to read. */
+  /* Contrast on the code background (--base100): WCAG ratio / APCA Lc */
+  --code-comment:     var(--gray500);    /*  3.8:1 / Lc 56, quieter on purpose */
+  --code-function:    var(--brown600);   /*  4.9:1 / Lc 63 */
+  --code-important:   var(--red600);     /*  5.0:1 / Lc 64 */
+  --code-property:    var(--brown700);   /*  8.2:1 / Lc 76 */
+  --code-punctuation: var(--base600);    /*  4.8:1 / Lc 63 */
+  --code-string:      var(--green600);   /*  4.7:1 / Lc 62 */
+  --code-value:       var(--blue600);    /*  4.8:1 / Lc 63 */
 
-  --code-comment:     var(--gray300);
-  --code-function:    var(--brown300);
-  --code-important:   var(--red400);
-  --code-property:    var(--yellow050);
-  --code-punctuation: var(--yellow200);
-  --code-string:      var(--yellow200);
-  --code-value:       var(--blue150);
-
-  /* TODO: these pointed at --blue00, which does not exist, so they rendered in the text color. */
-  /* --code-keyword:  var(--blue???); */
-  /* --code-operator: var(--blue???); */
-  /* --code-tag:      var(--blue???); */
+  --code-keyword:     var(--blue900);    /* 12.2:1 / Lc 84 */
+  --code-operator:    var(--blue900);
+  --code-tag:         var(--blue900);
 }
