@@ -1,0 +1,5 @@
+.dummy {
+
+  --traffic-lights-offset-x: var(--header-height);
+  --traffic-lights-offset-y: var(--header-height);
+}

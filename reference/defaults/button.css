@@ -1,0 +1,6 @@
+.dummy {
+
+  --button-radius:       var(--input-radius);
+  --button-corner-shape: var(--corner-shape);
+  --button-transition:   none;
+}

@@ -1,0 +1,14 @@
+.dummy {
+
+  --notice-corner-shape: var(--corner-shape);
+  --notice-background:   var(--background-modifier-message);
+  --notice-color:        #FAFAFA;
+  --notice-font-size:    var(--font-ui-small);
+  --notice-font-weight:  var(--font-normal);
+  --notice-line-height:  var(--line-height-tight);
+  --notice-padding:      var(--size-4-2) var(--size-4-3);
+  --notice-max-width:    300px;
+  --notice-radius:       var(--radius-m);
+  --notice-shadow:       var(--shadow-s);
+  --notice-border:       none;
+}

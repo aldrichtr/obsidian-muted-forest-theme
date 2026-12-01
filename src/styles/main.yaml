@@ -1,0 +1,19 @@
+#
+# ## setting definition parameters
+#
+# - **id**: A unique id for the setting parameter
+# - **title**: The name of the setting
+# - **description** (optional): a description of the setting
+# - **type**: The type of setting. Can be one of:
+#   - **heading**: a heading element for organizing settings
+#   - **class-toggle**: a switch to toggle classes on the body element
+#   - **class-select**: a dropdown menu of predefined options to add classes on the body element
+#   - **variable-text**: a text-based CSS variable
+#   - **variable-number**: a numeric CSS variable
+#   - **variable-number-slider**: a numeric CSS variable represented by a slider
+#   - **variable-select**: a text-based CSS variable displayed as a dropdown menu of predefined options
+#   - **variable-color**: a color CSS variable with corresponding color picker
+
+name: Muted Forest Theme
+id: muted-forest-style
+settings: []

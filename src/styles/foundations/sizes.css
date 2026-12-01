@@ -1,0 +1,49 @@
+/* *********************************************************************************************************
+ * sizes: borders, radii, spacing and layers
+ * ********************************************************************************************************/
+body {
+
+  /* SECTION: Borders */
+  --border-s:  1px;
+  --border-m:  2px;
+  --border-l:  4px;
+  --border-xl: 6px;
+
+  --border-width: var(--border-m);
+
+  --radius-s:  4px;
+  --radius-m:  8px;
+  --radius-l:  12px;
+  --radius-xl: 16px;
+  /* !SECTION: Borders */
+
+  /* SECTION: Spacing */
+  --size-2-1:  2px;
+  --size-2-2:  4px;
+  --size-2-3:  6px;
+  --size-4-1:  4px;
+  --size-4-2:  8px;
+  --size-4-3:  12px;
+  --size-4-4:  16px;
+  --size-4-5:  20px;
+  --size-4-6:  24px;
+  --size-4-8:  32px;
+  --size-4-9:  36px;
+  --size-4-12: 48px;
+  --size-4-16: 64px;
+  --size-4-18: 72px;
+  /* !SECTION: Spacing */
+
+  /* SECTION: Layers */
+  --layer-cover:        5;
+  --layer-sidedock:     10;
+  --layer-status-bar:   15;
+  --layer-popover:      30;
+  --layer-slides:       45;
+  --layer-modal:        50;
+  --layer-notice:       60;
+  --layer-menu:         65;
+  --layer-tooltip:      70;
+  --layer-dragged-item: 80;
+  /* !SECTION: Layers */
+}

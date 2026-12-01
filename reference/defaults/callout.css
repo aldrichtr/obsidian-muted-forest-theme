@@ -1,0 +1,28 @@
+.dummy {
+
+  --callout-border-width:       0px;
+  --callout-border-opacity:     .25;
+  --callout-padding:            var(--size-4-3) var(--size-4-3) var(--size-4-3) var(--size-4-6);
+  --callout-radius:             var(--radius-s);
+  --callout-blend-mode:         var(--highlight-mix-blend-mode);
+  --callout-title-color:        inherit;
+  --callout-title-padding:      0;
+  --callout-title-size:         inherit;
+  --callout-title-weight:       calc(var(--font-weight) + var(--bold-modifier));
+  --callout-content-padding:    0;
+  --callout-content-background: transparent;
+  --callout-bug:                var(--color-red);
+  --callout-default:            var(--color-blue);
+  --callout-error:              var(--color-red);
+  --callout-example:            var(--color-purple);
+  --callout-fail:               var(--color-red);
+  --callout-important:          var(--color-cyan);
+  --callout-info:               var(--color-blue);
+  --callout-question:           var(--color-orange);
+  --callout-success:            var(--color-green);
+  --callout-summary:            var(--color-cyan);
+  --callout-tip:                var(--color-cyan);
+  --callout-todo:               var(--color-blue);
+  --callout-warning:            var(--color-orange);
+  --callout-quote:              #9e9e9e;
+}

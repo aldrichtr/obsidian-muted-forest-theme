@@ -1,0 +1,9 @@
+
+.theme-dark {
+
+  --icon-color:         var(--yellow150);
+  --icon-color-hover:   var(--yellow100);
+  --icon-color-active:  var(--yellow100);
+  --icon-color-focused: var(--yellow100);
+
+}

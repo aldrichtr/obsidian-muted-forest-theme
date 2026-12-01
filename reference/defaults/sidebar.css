@@ -1,0 +1,12 @@
+
+body {
+
+  --sidebar-markdown-font-size: calc(var(--font-preferred-size) * .9);
+  --sidebar-tab-text-display: none;
+  --sidebar-tab-container-background: var(--tab-container-background);
+  --sidebar-left-toggle-inner-width: 8.33%;
+  --sidebar-right-toggle-inner-width: 8.33%;
+  --sidebar-left-toggle-inner-width-open: 24%;
+  --sidebar-right-toggle-inner-width-open: 24%;
+
+}

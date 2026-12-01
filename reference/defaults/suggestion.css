@@ -1,0 +1,5 @@
+.dummy {
+
+  --suggestion-background:      var(--background-primary);
+  --suggestion-backdrop-filter: none;
+}

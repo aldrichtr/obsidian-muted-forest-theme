@@ -1,0 +1,13 @@
+.dummy {
+
+  --anim-duration-none:      0;
+  --anim-duration-superfast: 70ms;
+  --anim-duration-fast:      .14s;
+  --anim-duration-moderate:  .3s;
+  --anim-duration-slow:      .56s;
+  --anim-motion-smooth:      cubic-bezier(.45, .05, .55, .95);
+  --anim-motion-delay:       cubic-bezier(.65, .05, .36, 1);
+  --anim-motion-jumpy:       cubic-bezier(.68, -.55, .27, 1.55);
+  --anim-motion-swing:       cubic-bezier(0, .55, .45, 1);
+  --anim-motion-spring:      cubic-bezier(.36, .7, 0, 1);
+}

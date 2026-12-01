@@ -1,0 +1,5 @@
+
+body {
+
+    --workspace-background-translucent: color-mix(in oklch, var(--mono-0) 60%, transparent);
+}

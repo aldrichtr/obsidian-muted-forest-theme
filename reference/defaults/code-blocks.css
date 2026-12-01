@@ -1,0 +1,21 @@
+.dummy {
+
+  --code-white-space:        pre-wrap;
+  --code-border-width:       0px;
+  --code-border-color:       var(--background-modifier-border);
+  --code-bracket-background: var(--background-modifier-hover);
+  --code-radius:             var(--radius-s);
+  --code-size:               var(--font-smaller);
+  --code-background:         var(--background-primary-alt);
+  --code-normal:             var(--text-normal);
+  --code-comment:            var(--text-faint);
+  --code-function:           var(--color-yellow);
+  --code-important:          var(--color-orange);
+  --code-keyword:            var(--color-pink);
+  --code-operator:           var(--color-red);
+  --code-property:           var(--color-cyan);
+  --code-punctuation:        var(--text-muted);
+  --code-string:             var(--color-green);
+  --code-tag:                var(--color-red);
+  --code-value:              var(--color-purple);
+}

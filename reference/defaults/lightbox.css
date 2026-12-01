@@ -1,0 +1,6 @@
+.dummy {
+
+  --lightbox-background:       black;
+  --lightbox-titlebar-color:   white;
+  --lightbox-titlebar-display: flex;
+}

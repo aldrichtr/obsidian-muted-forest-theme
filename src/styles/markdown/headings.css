@@ -1,0 +1,9 @@
+body {
+
+  --h1-font: var(--font-header-theme);
+  --h2-font: var(--font-header-theme);
+  --h3-font: var(--font-header-theme);
+  --h4-font: var(--font-header-theme);
+  --h5-font: var(--font-header-theme);
+  --h6-font: var(--font-header-theme);
+}

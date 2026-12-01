@@ -1,0 +1,16 @@
+.dummy {
+
+  --list-indent:                 calc(var(--indent-unit) * var(--indent-size));
+  --list-indent-editing:         .75em;
+  --list-indent-source:          0;
+  --list-spacing:                .075em;
+  --list-marker-color:           var(--text-faint);
+  --list-marker-color-hover:     var(--text-muted);
+  --list-marker-color-collapsed: var(--text-accent);
+  --list-bullet-border:          none;
+  --list-bullet-radius:          50%;
+  --list-bullet-size:            .3em;
+  --list-bullet-transform:       none;
+  --list-numbered-style:         decimal;
+  --list-bullet-end-padding:     1.3rem;
+}

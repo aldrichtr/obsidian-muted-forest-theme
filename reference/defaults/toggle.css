@@ -1,0 +1,16 @@
+
+.dummy {
+
+  --toggle-border-width:                    2px;
+  --toggle-width:                           40px;
+  --toggle-radius:                          18px;
+  --toggle-thumb-color:                     white;
+  --toggle-thumb-radius:                    18px;
+  --toggle-thumb-height:                    18px;
+  --toggle-thumb-width:                     18px;
+  --toggle-thumb-opacity-active:            1;
+  --toggle-s-border-width:                  2px;
+  --toggle-s-width:                         34px;
+  --toggle-s-thumb-height:                  15px;
+  --toggle-s-thumb-width:                   15px;
+}

@@ -1,0 +1,21 @@
+.dummy {
+
+  --embed-max-height:           4000px;
+  --embed-canvas-max-height:    400px;
+  --embed-background:           inherit;
+  --embed-border-start:         2px solid var(--interactive-accent);
+  --embed-border-end:           none;
+  --embed-border-top:           none;
+  --embed-border-bottom:        none;
+  --embed-padding:              0 0 0 var(--size-4-6);
+  --embed-font-style:           inherit;
+  --embed-actions-background:   color-mix(in srgb, var(--background-primary) 80%, transparent);
+  --embed-actions-blur:         var(--blur-s);
+  --embed-actions-corner-shape: var(--corner-shape);
+  --embed-actions-padding:      var(--size-2-1);
+  --embed-actions-radius:       calc(var(--embed-action-radius) + var(--embed-actions-padding));
+  --embed-actions-shadow:       0 1px 2px 0 rgba(0, 0, 0, .05), 0 0 6px 0 rgba(0, 0, 0, .05);
+  --embed-action-color:         var(--text-normal);
+  --embed-action-radius:        var(--clickable-icon-radius);
+  --embed-block-shadow-hover:   0 0 0 1px var(--background-modifier-border), inset 0 0 0 1px var(--background-modifier-border);
+}

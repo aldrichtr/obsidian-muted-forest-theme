@@ -1,0 +1,14 @@
+.dummy {
+
+  --input-height:             30px;
+  --input-padding:            var(--size-4-1) var(--size-4-2);
+  --input-radius:             5px;
+  --input-corner-shape:       var(--corner-shape);
+  --input-font-weight:        var(--font-normal);
+  --input-border-width:       var(--border-width);
+  --input-border-width-focus: 2px;
+  --input-placeholder-color:  var(--text-faint);
+  --input-date-separator:     var(--text-faint);
+  --input-icon-inset:         var(--size-4-1);
+  --input-transition:         none;
+}

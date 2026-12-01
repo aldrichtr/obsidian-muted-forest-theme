@@ -1,0 +1,12 @@
+.dummy {
+
+  --menu-padding:         var(--size-2-3);
+  --menu-shadow:          var(--shadow-s);
+  --menu-radius:          var(--radius-m);
+  --menu-corner-shape:    var(--corner-shape);
+  --menu-background:      var(--background-secondary);
+  --menu-border-color:    var(--background-modifier-border-hover);
+  --menu-border-width:    var(--border-width);
+  --menu-backdrop-filter: none;
+  --menu-scroll-mask:     var(--scroll-mask-small);
+}

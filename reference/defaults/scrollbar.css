@@ -1,0 +1,12 @@
+.dummy {
+
+  --scrollbar-width:           12px;
+  --scrollbar-height:          12px;
+  --scrollbar-border-width:    3px 3px 3px 2px;
+  --scrollbar-radius:          var(--radius-l);
+  --scrollbar-active-thumb-bg: color-mix(in oklch, var(--mono-100) 20%, transparent);
+  --scrollbar-bg:              transparent;
+  --scrollbar-thumb-bg:        color-mix(in oklch, var(--mono-100) 10%, transparent);
+  --scrollbar-native-width:    auto;
+  --scroll-mask-small:         linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 24px);
+}

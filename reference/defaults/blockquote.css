@@ -1,0 +1,8 @@
+.dummy {
+
+  --blockquote-border-thickness: 2px;
+  --blockquote-border-color:     var(--interactive-accent);
+  --blockquote-font-style:       normal;
+  --blockquote-color:            inherit;
+  --blockquote-background-color: transparent;
+}

@@ -1,0 +1,10 @@
+.dummy {
+
+  --tab-switcher-menubar-background:        linear-gradient(to top, var(--background-secondary), transparent);
+  --tab-switcher-background:                var(--background-secondary);
+  --tab-switcher-preview-radius:            var(--radius-xl);
+  --tab-switcher-preview-corner-shape:      var(--corner-shape);
+  --tab-switcher-preview-background-shadow: 0 4px 30px 2px rgba(0, 0, 0, .2);
+  --tab-switcher-preview-shadow:            0 0 0 1px color-mix(in oklch, var(--mono-100) 5%, transparent);
+  --tab-switcher-preview-shadow-active:     0 0 0 2px var(--color-accent);
+}

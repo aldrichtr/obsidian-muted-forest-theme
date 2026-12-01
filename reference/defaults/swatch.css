@@ -1,0 +1,7 @@
+.dummy {
+
+  --swatch-radius: 14px;
+  --swatch-height: 22px;
+  --swatch-width:  22px;
+  --swatch-shadow: inset 0 0 0 1px color-mix(in oklch, var(--mono-100) 15%, transparent);
+}

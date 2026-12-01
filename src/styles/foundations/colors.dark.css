@@ -1,0 +1,82 @@
+
+.theme-dark {
+
+  /* Obsidian neutral scale: 00 is the page-background end, 100 the text end. */
+  /* Kept in step with the explicit roles below. */
+  --color-base-00:   var(--base975);
+  --color-base-05:   var(--base975);
+  --color-base-10:   var(--base950);
+  --color-base-20:   var(--base900);
+  --color-base-25:   var(--base850);
+  --color-base-30:   var(--base800);
+  --color-base-35:   var(--base700);
+  --color-base-40:   var(--base500);
+  --color-base-50:   var(--base400);
+  --color-base-60:   var(--base300);
+  --color-base-70:   var(--yellow200);
+  --color-base-100:  var(--yellow150);
+
+  /* Accent: green400 as HSL numbers (Obsidian builds --color-accent from these). */
+  /* Users can override it under Settings > Appearance. */
+  --accent-h: 111.5;
+  --accent-s: 21.2%;
+  --accent-l: 47.8%;
+
+  --color-red:    var(--red400);
+  --color-orange: var(--orange400);
+  --color-yellow: var(--brown400);
+  --color-green:  var(--green400);
+  --color-cyan:   var(--cyan400);
+  --color-blue:   var(--blue400);
+  --color-purple: var(--purple400);
+  --color-pink:   var(--pink400);
+
+  --background-primary:       var(--base975);
+  --background-primary-alt:   var(--base950);
+
+  --background-secondary:     var(--base950);
+  --background-secondary-alt: var(--base900);
+
+  --background-modifier-hover:        var(--base900);
+  --background-modifier-active-hover: var(--base850);
+
+  --background-modifier-border:       var(--base800);
+  --background-modifier-border-hover: var(--base700);
+  --background-modifier-border-focus: var(--base400);
+
+  --background-modifier-error:        var(--red600);
+  --background-modifier-error-hover:  var(--red500);
+
+
+  --background-modifier-success:      var(--green600);
+
+  --background-modifier-message:      var(--base850);
+
+  --background-modifier-form-field:   var(--base900);
+
+  --interactive-normal:               var(--base850);
+  --interactive-hover:                var(--base800);
+  --interactive-accent:               var(--green600);
+  --interactive-accent-hover:         var(--green500);
+
+  --text-error:                       var(--red150);
+  --text-success:                     var(--green150);
+  --text-normal:                      var(--yellow150);
+  --text-muted:                       var(--yellow200);
+  --text-faint:                       var(--base400);
+
+  --text-on-accent:                   var(--base025);
+  --text-on-accent-inverted:          var(--base975);
+  --text-warning:                     var(--orange150);
+  --text-accent:                      var(--blue150);
+  --text-accent-hover:                var(--blue200);
+  --text-selection:                   var(--base800);
+  --text-highlight-bg:                var(--brown900);
+  --caret-color:                      var(--yellow150);
+  --cursor:                           default;
+  --cursor-link:                      pointer;
+
+  --bold-color:   var(--yellow100);
+  --italic-color: var(--yellow150);
+
+}

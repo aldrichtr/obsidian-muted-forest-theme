@@ -1,0 +1,11 @@
+.dummy {
+
+  --raised-background:        var(--blur-background);
+  --raised-blur:              var(--blur-s);
+  --raised-shadow:            var(--shadow-xs);
+  --raised-mask-display:      block;
+  --raised-mask-border-width: 0;
+  --raised-mask-background:   linear-gradient(to bottom left, white, transparent, white) border-box no-repeat;
+  --raised-mask:              linear-gradient(white, white) padding-box, linear-gradient(white, white) border-box;
+  --raised-mask-composite:    exclude, add;
+}

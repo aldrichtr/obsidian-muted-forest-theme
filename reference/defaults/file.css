@@ -1,0 +1,15 @@
+.dummy {
+
+  --file-line-width:                700px;
+  --file-folding-offset:            24px;
+  --file-margins:                   var(--file-margins-y) var(--file-margins-x);
+  --file-margins-x:                 var(--size-4-8);
+  --file-margins-y:                 var(--size-4-8);
+  --file-header-font:               var(--font-interface);
+  --file-header-font-size:          var(--font-ui-small);
+  --file-header-font-weight:        400;
+  --file-header-background:         var(--background-primary);
+  --file-header-background-focused: var(--background-primary);
+  --file-header-border:             var(--border-width) solid transparent;
+  --file-header-justify:            start;
+}

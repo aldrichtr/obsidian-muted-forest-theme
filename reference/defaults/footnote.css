@@ -1,0 +1,17 @@
+.dummy {
+
+  --footnote-divider-color-active:    var(--metadata-divider-color-focus);
+  --footnote-divider-color:           var(--metadata-divider-color);
+  --footnote-divider-width:           var(--border-width);
+  --footnote-gap:                     var(--size-4-1);
+  --footnote-id-color-no-occurrences: var(--text-faint);
+  --footnote-id-color:                var(--text-muted);
+  --footnote-id-delimiter:            ".";
+  --footnote-input-background-active: var(--metadata-input-background-active);
+  --footnote-input-background:        var(--metadata-input-background);
+  --footnote-line-height:             var(--line-height-normal);
+  --footnote-padding-block:           var(--size-2-3);
+  --footnote-padding-inline:          var(--size-2-3);
+  --footnote-radius:                  var(--radius-s);
+  --footnote-size:                    var(--font-smaller);
+}

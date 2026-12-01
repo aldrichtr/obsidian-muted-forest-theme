@@ -1,0 +1,14 @@
+.dummy {
+
+  --blur-background: color-mix(in srgb, var(--background-primary) var(--blur-opacity-s), transparent) linear-gradient(var(--background-primary), color-mix(in srgb, var(--background-primary) var(--blur-opacity-s), transparent));
+  --blur-opacity-s:  65%;
+  --blur-opacity-m:  90%;
+  --blur-brightness: 1.15;
+  --blur-saturation: 1.5;
+  --blur-radius-s:   6px;
+  --blur-radius-m:   10px;
+  --blur-radius-l:   16px;
+  --blur-s:          blur(var(--blur-radius-s)) saturate(var(--blur-saturation)) brightness(var(--blur-brightness));
+  --blur-m:          blur(var(--blur-radius-m)) saturate(var(--blur-saturation)) brightness(var(--blur-brightness));
+  --blur-l:          blur(var(--blur-radius-l)) saturate(var(--blur-saturation)) brightness(var(--blur-brightness));
+}

@@ -1,0 +1,6 @@
+
+.dummy {
+
+  --hr-color:     var(--background-modifier-border);
+  --hr-thickness: 2px;
+}

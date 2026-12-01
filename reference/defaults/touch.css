@@ -1,0 +1,15 @@
+.dummy {
+
+  --touch-size-xxs:   24px;
+  --touch-size-xs:    30px;
+  --touch-size-s:     40px;
+  --touch-size-m:     44px;
+  --touch-size-l:     52px;
+  --touch-size-xl:    60px;
+  --touch-radius-xxs: var(--touch-size-xxs);
+  --touch-radius-xs:  var(--touch-size-xs);
+  --touch-radius-s:   var(--touch-size-s);
+  --touch-radius-m:   var(--touch-size-m);
+  --touch-radius-l:   var(--touch-size-l);
+  --touch-radius-xl:  var(--touch-size-xl);
+}

@@ -1,0 +1,15 @@
+
+.dummy {
+
+  --status-bar-background: var(--background-secondary);
+  --status-bar-border-color: var(--divider-color);
+  --status-bar-border-width: var(--border-width) 0 0 var(--border-width);
+  --status-bar-font-size: var(--font-ui-smaller);
+  --status-bar-text-color: var(--text-muted);
+  --status-bar-position: fixed;
+  --status-bar-radius: var(--radius-m) 0 0 0;
+
+  /* This setting does not show in app.css
+  --status-bar-scroll-padding  Status bar scroll padding 
+  */
+}

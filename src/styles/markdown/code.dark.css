@@ -1,0 +1,15 @@
+.theme-dark {
+
+  --code-comment:     var(--gray300);
+  --code-function:    var(--orange150);
+  --code-important:   var(--red400);
+  --code-property:    var(--yellow050);
+  --code-punctuation: var(--yellow200);
+  --code-string:      var(--green200);
+  --code-value:       var(--blue150);
+
+  /* TODO: these pointed at --blue00, which does not exist, so they rendered in the text color. */
+  /* --code-keyword:  var(--blue???); */
+  /* --code-operator: var(--blue???); */
+  /* --code-tag:      var(--blue???); */
+}

@@ -1,0 +1,7 @@
+.dummy {
+
+  --ribbon-background:           var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-primary);
+  --ribbon-width:                44px;
+  --ribbon-padding:              var(--size-4-2) var(--size-4-1) var(--size-4-3);
+}

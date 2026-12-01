@@ -1,0 +1,18 @@
+/* *********************************************************************************************************
+ * view-header: the title bar of a leaf, with the breadcrumbs
+ * ********************************************************************************************************/
+body {
+
+  --file-header-justify: left;
+}
+
+.view-header-breadcrumb-separator {
+
+  /* This hides the original separator '/' */
+  font-size: 0;
+}
+
+.view-header-breadcrumb-separator::after {
+  content: "\f101";
+  font-size: var(--file-header-font-size);
+}

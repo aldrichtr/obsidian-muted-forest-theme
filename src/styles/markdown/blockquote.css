@@ -1,0 +1,9 @@
+body {
+
+  --blockquote-background-color: var(--background-secondary);
+
+  /* Blockquotes have a border on the left side */
+  --blockquote-border-thickness: var(--border-xl);
+  --blockquote-font-style:       italic;
+  --blockquote-color:            var(--text-muted);
+}

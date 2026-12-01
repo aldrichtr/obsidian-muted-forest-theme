@@ -1,0 +1,8 @@
+
+.dummy {
+
+  --drag-ghost-background: rgba(0, 0, 0, .85);
+  --drag-ghost-text-color: #fff;
+  --drag-item-background:  var(--background-primary);
+  --drag-item-shadow:      0 2px 8px var(--background-modifier-box-shadow);
+}

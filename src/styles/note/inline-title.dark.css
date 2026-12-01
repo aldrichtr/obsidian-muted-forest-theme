@@ -1,0 +1,8 @@
+.theme-dark {
+
+  --inline-title-color: var(--blue400);
+
+  .inline-title {
+    background-image: url('static/inline-title-background.jpg');
+  }
+}

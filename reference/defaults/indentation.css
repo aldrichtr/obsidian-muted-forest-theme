@@ -1,0 +1,13 @@
+.dummy {
+
+  --indent-size: 4;
+  --indent-unit: .5625em;
+
+  --indentation-guide-width:          var(--border-width);
+  --indentation-guide-width-active:   var(--border-width);
+  --indentation-guide-color:          color-mix(in oklch, var(--mono-100) 12%, transparent);
+  --indentation-guide-color-active:   color-mix(in oklch, var(--mono-100) 30%, transparent);
+  --indentation-guide-editing-indent: .85em;
+  --indentation-guide-reading-indent: -.85em;
+  --indentation-guide-source-indent:  .25em;
+}

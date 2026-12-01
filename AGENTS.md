@@ -27,7 +27,7 @@ These are constraints, not suggestions. When assigning colors, honor them.
 1. Luminance contrast is the real driver of comfort, not hue. Target WCAG AA (4.5:1 for body text, 3:1 for
   large text and UI parts) as a floor. Aim for a comfort band of roughly 7:1 to 13:1 for primary text.
 2. Avoid maximal contrast. Pure white on pure black (or near it, ~17:1+) is a known fatigue case. The
-  palette has no pure white or black: the lightest step is --base25 and the darkest is --base975.
+  palette has no pure white or black: the lightest step is --base025 and the darkest is --base975.
 3. Keep surfaces close in luminance. Primary and secondary backgrounds should not jump far apart, so the eye
   does not constantly re-adapt between editor and sidebar. Adjacent surfaces are one ramp step apart.
 4. Stay low-saturation on large areas. Muted tones reduce refocusing from chromatic aberration. Save
@@ -61,7 +61,7 @@ Any text/background pairing MUST be contrast-checked before it is committed. Rep
 
 ## Palette
 
-All literal colors live in src/styles/palette.css as oklch() values.
+All literal colors live in src/styles/foundations/palette.css as oklch() values.
 
 ### Columns
 
@@ -109,15 +109,15 @@ Dark mode (.theme-dark):
 
 Light mode (.theme-light):
 
-- Editor background --base50; code and alt surfaces --base25.
-- Sidebar --base100; surfaces on the sidebar --base50.
+- Editor background --base050; code and alt surfaces --base025.
+- Sidebar --base100; surfaces on the sidebar --base050.
 - Body text --base700: 8.8:1 / Lc 82 on the editor, 8.1:1 on the sidebar.
 - Muted text --base600: 5.3:1 / Lc 69 (4.8:1 on the sidebar).
 - Faint text --base400: 3.0:1, placeholders and line numbers only.
 - Links --blue600: 5.3:1. Accent --green600: 5.1:1.
 
 Body text is matched across modes (Lc 78 dark, Lc 82 light) and muted text nearly so (Lc 69 and 69). The
-full role map is in src/styles/dark/foundations.css and src/styles/light/foundations.css.
+full role map is in src/styles/foundations/colors.dark.css and src/styles/foundations/colors.light.css.
 
 ### Known gaps
 
@@ -129,126 +129,173 @@ full role map is in src/styles/dark/foundations.css and src/styles/light/foundat
 
 ## Tech stack
 
-- Plain CSS compiled with PostCSS (postcss-cli).
-- Plugins (see postcss.config.mjs):
-  - postcss-import: inlines the `@import url(...)` statements into one file.
-  - postcss-nested-import: supports nested imports.
-  - settings-inject (custom, in postcss/settings-inject.mjs, runs after postcss-import): replaces the
-    `/* @settings-inject */` marker comment with an Obsidian Style Settings block built from the verbatim
-    contents of src/settings.yaml. The marker currently lives in src/styles/main.css.
-  - inline-google-fonts (custom, in postcss/inline-google-fonts.mjs, runs after postcss-import): removes
-    every `@import url('https://fonts.googleapis.com/...')` and replaces the `/* @fonts-inject */` marker
-    comment (in src/styles/fonts.css) with self-contained @font-face rules whose src is a base64 woff2
-    data: URI. Only the latin and latin-ext subsets are kept. Stylesheets and woff2 files are cached in
-    .cache/fonts/ (git-ignored), so only the first build needs the network; delete that folder to pick up
-    font updates. To add a font, add its Google Fonts @import to fonts.css; no other step is needed.
-  - postcss-nested is present in devDependencies.
-- Custom plugins live in postcss/, one file per plugin, configured only through options passed in
-  postcss.config.mjs (no repo paths hard-coded in the plugin). Each marker plugin requires exactly one
-  marker and fails the build otherwise.
-- Pipeline order: postcss-import first (combine), then the inject plugins (they work on the combined tree,
-  so their markers can sit in any source file). Keep any new inject plugin after postcss-import.
-- Linting: stylelint with stylelint-config-standard, stylelint-config-obsidianmd and
-  stylelint-config-clean-order.
-- Node ESM project ("type": "module"). Helper scripts are .mjs.
+- Plain CSS compiled with PostCSS (postcss-cli). Everything that builds, lints or ships lives in .build/.
+- Pipeline (.build/postcss.config.mjs), in order:
+  1. postcss-import-ext-glob: expands each `@import-glob './<folder>/*.css'` in main.css into one plain
+    @import per file, sorted by name.
+  2. postcss-import: inlines every local @import into one tree. It skips a file it has already included, so
+    the output is deduped.
+  3. postcss-image-inliner: inlines local url() images (paths resolve from the project root, e.g.
+    url('static/inline-title-background.jpg')) as data: URIs, so theme.css is self-contained.
+  4. settings-inject (custom, .build/postcss/settings-inject.mjs): replaces the `/* @settings-inject */`
+    marker (in main.css) with an Obsidian Style Settings comment built from .cache/settings.yaml. If the
+    marker is missing it logs a message and carries on; it does not fail the build.
+  5. inline-google-fonts (custom, .build/postcss/inline-google-fonts.mjs): removes every
+    `@import url('https://fonts.googleapis.com/...')` and replaces the `/* @fonts-inject */` marker (in
+    foundations/typography.css) with @font-face rules whose src is a base64 woff2 data: URI. Only the latin
+    and latin-ext subsets are kept. Stylesheets and woff2 files are cached in .cache/fonts/ (git-ignored),
+    so only the first build needs the network; delete that folder to pick up font updates. To add a font,
+    add its Google Fonts @import to typography.css; no other step is needed. This plugin requires exactly
+    one marker and fails the build otherwise.
+- Keep any new inject plugin after postcss-import: inject plugins work on the combined tree, so their
+  markers can sit in any source file.
+- Custom plugins live in .build/postcss/, one file per plugin, configured only through options passed in
+  .build/postcss.config.mjs (no repo paths hard-coded in a plugin).
+- Style Settings yaml is merged by .build/merge-settings.mjs with yq (mikefarah yq v4, must be on the PATH):
+  src/styles/main.yaml first, then every <element>.yaml in the folders main.css imports, in the same order.
+  Lists are appended (`*+`), and settings with a duplicate id are dropped (the first one wins, and a warning
+  names it). The output is .cache/settings.yaml, a generated file; never edit it.
+- Linting: stylelint (config in .build/stylelint.config.mjs) with stylelint-config-standard,
+  stylelint-config-obsidianmd and stylelint-config-clean-order.
+- Node ESM project ("type": "module"). Helper scripts are .mjs and resolve paths from the project root, so
+  they work from any current directory.
 
 Note on terminology: the build inlines `@import url(...)` via postcss-import. There is no `@include` /
 postcss-include step despite how it is sometimes described in conversation.
 
 ## Commands
 
-Run from the repo root.
+Run from the repo root. Every build task is an npm script; the VS Code tasks in
+obsidian-muted-forest-theme.code-workspace only wrap them.
 
-- Build the theme:        npm run build (postcss src/styles/main.css -o theme.css)
-- Lint CSS: npm run lint (stylelint "src/**/*.css" --cache-location ./.cache/ --cache-strategy content)
-- Remove the build: npm run clean
-- Install into the test vault: npm run test (pretest runs build, prebuild runs clean, so this one command
-  cleans, rebuilds and deploys)
+| npm run  | VS Code task          | What it does                                                   |
+| -------- | --------------------- | -------------------------------------------------------------- |
+| build    | Build theme (default) | clean, then settings, then css                                 |
+| settings | Merge settings        | src/styles/**/*.yaml -> .cache/settings.yaml (yq)              |
+| css      | (none)                | postcss src/styles/main.css -> theme.css                       |
+| lint     | Lint styles           | stylelint src/styles/**/*.css                                  |
+| deploy   | Deploy to test vault  | build, then copy theme.css + manifest.json into the test vault |
+| clean    | Clean                 | remove theme.css                                               |
+
 - Version bump: npm version <x.y.z> --no-git-tag-version (runs the "version" lifecycle script,
-  version-bump.mjs)
+  .build/version-bump.mjs, which updates manifest.json and versions.json at the root).
+- Scripts chain with `&&` instead of npm pre/post hooks, so each one reads top to bottom.
+- Scripts are cross-platform: use node one-liners rather than shell commands like rm.
 
-Scripts are cross-platform: use node one-liners rather than shell commands like rm.
-
-test (install.mjs) clones `community-archive/theme-dev-vault` into `theme-test-vault/` (via gh) if that
-folder is missing, then copies `manifest.json` and `theme.css` into
+deploy (.build/install.mjs) clones `community-archive/theme-dev-vault` into `theme-test-vault/` (via gh) if
+that folder is missing, then copies `manifest.json` and `theme.css` into
 `theme-test-vault/.obsidian/themes/<ThemeName>/` where `<ThemeName>` is the "name" field in `manifest.json`.
+Pass a vault path to install somewhere else: `node .build/install.mjs <vault>`.
 
 Stylelint reads only `cache` from stylelint.config.mjs. cacheLocation and cacheStrategy are CLI/API options,
 so they live on the lint command line.
+
+CI: .github/workflows/lint.yml runs npm run lint. release.yml (on a tag) runs npm ci and npm run build, then
+attaches manifest.json and theme.css to a draft release.
 
 ## Project structure
 
 ```text
 obsidian-muted-forest-theme/
 +-- AGENTS.md                 <- this file
-+-- README.md                 <- project readme (local testing, release steps)
++-- README.md                 <- project readme
 +-- manifest.json             <- Obsidian theme manifest (name: MutedForest)
-+-- package.json              <- scripts + devDependencies
-+-- postcss.config.mjs        <- build pipeline (import + settings-inject + inline-google-fonts)
-+-- postcss/
-|   +-- settings-inject.mjs       (src/settings.yaml -> Style Settings comment plugin)
-|   +-- inline-google-fonts.mjs   (Google Fonts @import -> base64 @font-face plugin)
-+-- stylelint.config.mjs      <- lint rules
-+-- install.mjs               <- clone test vault if missing + copy theme in
-+-- version-bump.mjs          <- manifest/versions bump helper
 +-- versions.json             <- theme version -> min Obsidian version map
++-- package.json              <- npm scripts + devDependencies
++-- obsidian-muted-forest-theme.code-workspace  <- VS Code settings + tasks (wrap the npm scripts)
 +-- theme.css                 <- BUILD OUTPUT (generated; do not edit by hand)
-+-- obsidian-vars/            <- reference: Obsidian's own CSS variables
-|   +-- foundations.css        (variable catalog, grouped as Obsidian documents it)
-|   +-- components.css
-|   +-- editor.css
-|   +-- plugins.css
-|   +-- window.css
-+-- theme-test-vault/         <- local vault for visualizing/testing the build
-+-- src/
-    +-- settings.yaml         <- Style Settings YAML injected at build time
-    +-- styles/
-        +-- main.css          <- ENTRY POINT. postcss is pointed here.
-        +-- preamble.css      <- compiled-file banner comment
-        +-- fonts.css         <- Google Fonts @imports, @fonts-inject marker, font variables
-        +-- palette.css       <- oklch color tokens (--base25 .. --green900)
-        +-- foundations.css   <- COMMON foundations; imports dark + light
-        +-- common/           <- shared partials
-        +-- dark/
-        |   +-- foundations.css   (.theme-dark variable assignments)
-        +-- light/
-            +-- foundations.css   (.theme-light variable assignments)
++-- .build/                   <- everything that builds, lints or ships
+|   +-- postcss.config.mjs
+|   +-- stylelint.config.mjs
+|   +-- merge-settings.mjs        (yaml -> .cache/settings.yaml, via yq)
+|   +-- install.mjs               (deploy into a vault)
+|   +-- version-bump.mjs
+|   +-- postcss/                  (custom plugins: settings-inject, inline-google-fonts)
++-- .cache/                   <- git-ignored: fonts, lint cache, settings.yaml
++-- reference/                <- lookup only, never shipped
+|   +-- obsidian-vars/            (Obsidian's own CSS: app.css and the variable catalogs)
+|   +-- defaults/                 (Obsidian's default value for every variable, one file per area)
+|   +-- palette/                  (palette.html + swatches.js: open in a browser to see the palette)
++-- static/                   <- images inlined into theme.css at build time
++-- theme-test-vault/         <- git-ignored local vault for visualizing/testing the build
++-- src/styles/               <- only what ships
+    +-- main.css              <- ENTRY POINT and the outline of the theme (see below)
+    +-- main.yaml             <- Style Settings header (name, id)
+    +-- foundations/          <- palette, color roles, typography, icons, sizes
+    +-- workspace/            <- the window frame: titlebar, ribbon, sidebars, status bar
+    +-- tabs/                 <- tab headers, the leaf, the view header and breadcrumbs
+    +-- note/                 <- the file view: inline title, properties, embeds
+    +-- markdown/             <- individual elements: headings, blockquotes, callouts, code, lists...
+    +-- controls/             <- buttons, inputs, toggles (cross-cutting)
+    +-- overlays/             <- menus, modals, tooltips, notices (cross-cutting)
+    +-- views/                <- canvas, graph, bases (cross-cutting)
 ```
+
+A folder is only created when its first file is written; until then its line in main.css is commented out.
 
 ## CSS architecture
 
-The import cascade is the backbone. main.css pulls in three files in order:
+### The outline (main.css)
+
+main.css is the only place order lives. It imports one folder per layer, outside-in: the window, then the
+tab, then the note, then the markdown inside it, then the cross-cutting pieces:
 
 ```text
 main.css
-  -> preamble.css     (banner comment)
-  -> palette.css      (raw color tokens)
-  -> foundations.css  (common foundations)
-       -> dark/foundations.css    (.theme-dark)
-       -> light/foundations.css   (.theme-light)
+  -> banner comment, then the /* @settings-inject */ marker
+  -> foundations/*.css   palette, colors.dark/.light, typography, icons, sizes
+  -> workspace/*.css     (commented out until it has a file)
+  -> tabs/*.css
+  -> note/*.css
+  -> markdown/*.css
+  -> controls/, overlays/, views/   (commented out until they have a file)
 ```
 
-Pattern: a common file at src/styles/ holds mode-independent values, then imports the like-named file from
-BOTH dark/ and light/. Each of those scopes its rules under .theme-dark or .theme-light and assigns the
-mode-specific colors. New feature files follow the same shape: common at src/styles/<name>.css, which
-imports dark/<name>.css and light/<name>.css.
+- Adding a file to a folder includes it automatically (sorted by name). No numbers in filenames, no index
+  files. Only add or uncomment a line in main.css when you create a new folder.
+- Folders are one level deep (`./<folder>/*.css`). Do not write a `**/` glob in main.css: inside a
+  commented-out line, `**/*.css` contains `*/`, which ends the comment and breaks the build.
+- Order matters less than it looks. Custom properties are resolved late, and the mode selectors
+  (.theme-dark, .theme-light) beat body on specificity, so most values do not depend on file order. The
+  outline is mostly for finding things.
 
-Selectors: palette.css uses :root (the tokens are ours, so nothing competes). Common files that override
-Obsidian's own variables use body, because Obsidian sets its variables on body and a :root value would lose.
-Mode files use .theme-dark and .theme-light. Never use .body: Obsidian has no element with that class, so
-the rules would match nothing.
+### One element, up to four files
+
+Inside a folder, an element (headings, code, inline-title...) is up to four files side by side:
+
+```text
+markdown/
+  headings.css        body          everything that is not a palette token: fonts, sizes, spacing,
+                                    and references to Obsidian role variables like var(--text-muted)
+  headings.dark.css   .theme-dark   palette tokens for dark mode:  --h1-color: var(--red500);
+  headings.light.css  .theme-light  palette tokens for light mode: --h1-color: var(--red600);
+  headings.yaml       (n/a)         Style Settings for the element (a `settings:` list)
+```
+
+Create only the files an element needs. Name sorting puts them in this order: .css, .dark.css, .light.css.
+
+Selectors: palette.css uses :root (the tokens are ours, so nothing competes). Files that override Obsidian's
+own variables use body, because Obsidian sets its variables on body and a :root value would lose. Mode files
+use .theme-dark and .theme-light. Never use .body: Obsidian has no element with that class, so the rules
+would match nothing.
 
 ### Two layers of color indirection
 
-1. palette.css defines raw tokens as oklch() values in ramps: base, yellow, brown, blue, and the red,
-  orange, pink, purple, cyan and green accents. These are the only place literal colors live.
-2. The dark/ and light/ foundations map Obsidian's own variables (e.g. --background-primary, --text-normal,
-  --color-green) onto palette tokens using var(--<ramp><step>). Feature files consume Obsidian variables;
-  they do not reach back into the palette directly.
+1. foundations/palette.css defines raw tokens as oklch() values in ramps: base, yellow, brown, blue, gray,
+  and the red, orange, pink, purple, cyan and green accents. These are the only place literal colors live.
+2. Mode files (`*.dark.css`, `*.light.css`) assign palette tokens with var(--<ramp><step>).
+  foundations/colors.dark.css and colors.light.css map Obsidian's core roles (--background-primary,
+  --text-normal, --color-green...); element mode files assign element slots (--h1-color, --code-string...).
 
-Keep that separation: assign palette tokens only inside the dark/ and light/ variable maps. The
-obsidian-vars/ folder is a read-only catalog of every Obsidian variable (grouped the way the Obsidian docs
-group them) and is the reference for which variable names exist and what they do.
+Keep that separation: palette tokens appear only in mode files. A plain <element>.css never uses a palette
+token; it uses Obsidian role variables (var(--text-muted), var(--background-secondary)), which already
+change with the mode.
+
+Reference material, never imported: reference/defaults/ holds Obsidian's default value for every variable
+(one file per area, under a dummy selector) and reference/obsidian-vars/ holds Obsidian's own CSS and the
+variable catalogs (grouped the way the Obsidian docs group them). Use them to look up which variables exist
+and what they default to; the workspace settings also point VS Code's CSS-variable intellisense at
+reference/defaults/.
 
 ### Obsidian color slots
 
@@ -266,24 +313,43 @@ group them) and is the reference for which variable names exist and what they do
 ## Conventions for collaborators
 
 - ASCII only. No em dashes, no curly quotes, no non-ASCII punctuation anywhere in the repo. Clean, boring
-  ASCII that any tool can parse.
-- Never hand-edit theme.css. It is generated by the build. Edit sources under src/styles/ and rebuild.
-- Literal colors live only in palette.css, as oklch(L% C Hdeg). Hue needs the deg unit (lint rule).
-  Everywhere else references a token with var(--<ramp><step>).
-- Token names are --<ramp><step> with no dash: --base950, --yellow150, --red600. Use the shared column
-  lightness for any new token (see "Palette").
+  ASCII that any tool can parse. For an icon-font glyph in CSS, use an escape (content: "\f101").
+- Never hand-edit theme.css or .cache/settings.yaml. Both are generated. Edit sources under src/styles/ and
+  rebuild.
+- Literal colors live only in foundations/palette.css, as oklch(L% C Hdeg). Hue needs the deg unit (lint
+  rule). Everywhere else references a token with var(--<ramp><step>), and only in a mode file.
+- Token names are --<ramp><step> with no dash and a three-digit step: --base950, --yellow150, --red050. Use
+  the shared column lightness for any new token (see "Palette").
 - Contrast-check every text/background pairing against both the primary and the secondary background for
   that mode before committing it, with the WCAG ratio and APCA Lc.
-- Empty var() placeholders in the foundations files are intentional "to do" markers for slots not yet
-  assigned; leave them unless you are filling them.
+- Empty var() placeholders in the colors files are intentional "to do" markers for slots not yet assigned;
+  leave them unless you are filling them.
 - Non-color slots are not colors: --cursor is default, --cursor-link is pointer.
-- Mirror dark and light. A variable assigned in one mode should be considered in the other.
+- Mirror dark and light. If an element has a .dark.css, it should have a .light.css (and the reverse); the
+  folder listing shows a missing one at a glance.
+- Every setting in an <element>.yaml needs an id that is unique across the theme. The merge keeps the first
+  and warns about the rest.
 - Prefer small, reviewable changes and keep lint clean (npm run lint).
 
 ## Status
 
 v0.2.0 is tagged: a snapshot of the original HSL palette. Since then the palette has been rebuilt in oklch,
 and the core foundations roles (backgrounds, text, borders, interactive, status, accents, --color-base-*)
-are assigned in both modes. Next: individual elements (headings, callouts, tags, code), starting with
-src/styles/editor.css. The GitHub lint workflow fails until package-lock.json is committed (it is currently
-gitignored).
+are assigned in both modes.
+
+2026-12-01: the project was reorganized into the layout above (build tooling into .build/, reference
+material into reference/, styles into outside-in folders with side-by-side mode files). The compiled output
+was diffed against the pre-reorg build: values are unchanged apart from these bug fixes. Blockquote and
+font-size values now apply (they were broken by syntax errors), non-color inline-title values now apply in
+light mode too, and the unused metadata overrides were dropped (they were a copy of Obsidian's defaults on a
+.body selector that matched nothing).
+
+Open TODOs (marked in the files):
+
+- markdown/code.*.css: --code-keyword, --code-operator and --code-tag pointed at --blue00, which does not
+  exist. They are commented out until a blue step is picked.
+- markdown/headings.light.css and code.light.css still use dark-mode steps (150-500); several are too light
+  on --base050. Pick light-mode steps (500/600) and contrast-check them.
+- markdown/headings.light.css: --h1-size needs a real size.
+
+Next: individual elements (callouts, tags, lists, tables, links), each as files in markdown/.

@@ -1,0 +1,5 @@
+.dummy {
+
+  --flair-background: var(--interactive-normal);
+  --flair-color:      var(--text-normal);
+}

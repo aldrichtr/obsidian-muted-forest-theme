@@ -1,0 +1,7 @@
+
+.dummy {
+
+  --caret-color: var(--text-normal);
+  --cursor:      default;
+  --cursor-link: pointer;
+}

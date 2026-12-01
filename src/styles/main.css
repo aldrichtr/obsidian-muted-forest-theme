@@ -1,6 +1,44 @@
-@import url('./preamble.css');
+/*
++--------------------------------------=:[ Muted Forest Theme ]:=------------------------------------------+
+|                                                                                                          |
+|  A theme for obsidian with muted tones, and colors found in the forest                                   |
+|  Dark Mode:                                                                                              |
+|  Light Mode:                                                                                             |
++---------------------------------------------=:[  ]:=-----------------------------------------------------+
+*/
+/* TODO: Add Color contrasts  */
+
 /* @settings-inject */
-@import url('./palette.css');
-@import url('./fonts.css');
-@import url('./foundations.css');
-@import url('./editor.css');
+
+/* *********************************************************************************************************
+ * main.css: the outline of the theme, outside-in. postcss starts here.
+ *
+ * Every .css file in a folder below is included automatically (sorted by name), so adding a file never
+ * means editing this list. Order only matters between folders. A folder with no files yet is commented out
+ * (uncomment it when you add its first file). Folders are one level deep. Inside a folder, one element is up to four files side by side:
+ *
+ *   <element>.css        everything that is not a palette token, on body
+ *   <element>.dark.css   palette tokens for dark mode, on .theme-dark
+ *   <element>.light.css  palette tokens for light mode, on .theme-light
+ *   <element>.yaml       Style Settings for the element (merged into the @settings block)
+ * ********************************************************************************************************/
+
+/* 1. Foundations: palette, color roles, typography, icons, sizes */
+@import-glob './foundations/*.css';
+
+/* 2. Workspace: the window frame (titlebar, ribbon, sidebars, status bar) */
+/* @import-glob './workspace/*.css'; */
+
+/* 3. Tabs: tab headers, the leaf, the view header and breadcrumbs */
+@import-glob './tabs/*.css';
+
+/* 4. Note: the file view (inline title, properties, embeds) */
+@import-glob './note/*.css';
+
+/* 5. Markdown: individual elements (headings, blockquotes, callouts, code, lists, tables, tags) */
+@import-glob './markdown/*.css';
+
+/* 6. Cross-cutting: controls (buttons, inputs, toggles), overlays (menus, modals, tooltips), views (canvas, graph, bases) */
+/* @import-glob './controls/*.css'; */
+/* @import-glob './overlays/*.css'; */
+/* @import-glob './views/*.css'; */

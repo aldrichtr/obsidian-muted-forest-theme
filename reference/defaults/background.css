@@ -1,0 +1,25 @@
+.dummy {
+
+  --accent-h: 258;
+  --accent-s: 88%;
+  --accent-l: 66%;
+
+  --background-primary:                   var(--color-base-00);
+  --background-primary-alt:               var(--color-base-10);
+  --background-secondary:                 var(--color-base-20);
+  --background-modifier-hover:            color-mix(in oklch, var(--mono-100) 6.7%, transparent);
+  --background-modifier-active-hover:     color-mix(in oklch, var(--interactive-accent) 10%, transparent);
+  --background-modifier-border:           var(--color-base-30);
+  --background-modifier-border-hover:     var(--color-base-35);
+  --background-modifier-border-focus:     var(--color-base-40);
+  --background-modifier-error:            var(--color-red);
+  --background-modifier-warning:          var(--color-orange);
+  --background-modifier-error-hover:      var(--color-red);
+  --background-modifier-warning-hover:    var(--color-orange);
+  --background-modifier-success:          var(--color-green);
+  --background-modifier-message:          color-mix(in oklch, black 90%, transparent);
+  --background-modifier-form-field:       var(--color-base-00);
+  --background-modifier-form-field-hover: var(--background-modifier-form-field);
+  --background-modifier-error-rgb:        var(--color-red-rgb);
+  --background-modifier-success-rgb:      var(--color-green-rgb)
+}

@@ -1,0 +1,10 @@
+.dummy {
+
+  --search-clear-button-color: var(--text-muted);
+  --search-clear-button-size:  13px;
+  --search-icon-color:         var(--text-muted);
+  --search-icon-size:          16px;
+  --search-input-corner-shape: var(--input-corner-shape);
+  --search-input-radius:       var(--input-radius);
+  --search-result-background:  var(--background-primary);
+}

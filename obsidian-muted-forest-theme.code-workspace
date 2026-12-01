@@ -15,7 +15,7 @@
       "editor.suggest.insertMode": "replace",
       "cSpell.fixSpellingWithRenameProvider": false,
       "editor.defaultFormatter": "MikeBovenlander.formate",
-    }
+    },
     "[markdown]": {
       "editor.unicodeHighlight.ambiguousCharacters": false,
       "editor.unicodeHighlight.invisibleCharacters": false,
@@ -30,7 +30,11 @@
       "cSpell.fixSpellingWithRenameProvider": true,
       "cSpell.advanced.feature.useReferenceProviderWithRename": true,
       "cSpell.advanced.feature.useReferenceProviderRemove": "/^#+\\s/"
-    }
+    },
+    "cssVariables.lookupFiles": [
+      "src/styles/**/*.css",
+      "reference/defaults/**/*.css"
+    ]
   },
   "extensions": {
     "recommendations": [
@@ -64,26 +68,42 @@
     "version": "2.0.0",
     "tasks": [
       {
+        "label": "Build theme",
+        "detail": "npm run build: clean, merge settings yaml, postcss -> theme.css",
         "type": "npm",
-        "script": "build:css",
-        "group": {
-          "kind": "build",
-          "isDefault": true
-        },
-        "problemMatcher": [ ],
-        "label": "npm: build:css",
-        "detail": "postcss src/styles/main.css -o theme.css"
+        "script": "build",
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": [ ]
       },
       {
+        "label": "Deploy to test vault",
+        "detail": "npm run deploy: build, then copy theme.css + manifest.json into theme-test-vault",
         "type": "npm",
-        "script": "lint:css",
-        "group": {
-          "kind": "test",
-          "isDefault": true
-        },
-        "problemMatcher": "$stylelint-compact",
-        "label": "Lint the theme source",
-        "detail": "stylelint"
+        "script": "deploy",
+        "group": "build",
+        "problemMatcher": [ ]
+      },
+      {
+        "label": "Lint styles",
+        "detail": "npm run lint: stylelint src/styles",
+        "type": "npm",
+        "script": "lint",
+        "group": { "kind": "test", "isDefault": true },
+        "problemMatcher": [ ]
+      },
+      {
+        "label": "Merge settings",
+        "detail": "npm run settings: src/styles/**/*.yaml -> .cache/settings.yaml",
+        "type": "npm",
+        "script": "settings",
+        "problemMatcher": [ ]
+      },
+      {
+        "label": "Clean",
+        "detail": "npm run clean: remove theme.css",
+        "type": "npm",
+        "script": "clean",
+        "problemMatcher": [ ]
       }
     ]
   }

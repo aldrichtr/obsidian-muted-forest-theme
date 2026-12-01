@@ -1,0 +1,13 @@
+.dummy {
+
+  --tooltip-corner-shape: var(--corner-shape);
+  --tooltip-background:   var(--background-modifier-message);
+  --tooltip-color:        #FAFAFA;
+  --tooltip-font-size:    var(--font-ui-small);
+  --tooltip-font-weight:  var(--font-normal);
+  --tooltip-line-height:  var(--line-height-tight);
+  --tooltip-padding:      var(--size-4-2) var(--size-4-3);
+  --tooltip-max-width:    300px;
+  --tooltip-radius:       var(--radius-l);
+  --tooltip-shadow:       var(--shadow-s);
+}

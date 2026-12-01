@@ -1,0 +1,8 @@
+.dummy {
+
+  --hotkey-radius:       2em;
+  --hotkey-corner-shape: round;
+  --hotkey-font-size:    var(--font-ui-smaller);
+  --hotkey-font:         var(--font-interface);
+  --hotkey-background:   var(--background-modifier-hover);
+}

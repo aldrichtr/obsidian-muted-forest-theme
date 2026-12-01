@@ -1,0 +1,8 @@
+body {
+
+  --inline-title-font:    var(--font-title-theme);
+  --inline-title-size:    3rem;
+  --inline-title-style:   normal;
+  --inline-title-variant: normal;
+  --inline-title-weight:  var(--font-semibold);
+}

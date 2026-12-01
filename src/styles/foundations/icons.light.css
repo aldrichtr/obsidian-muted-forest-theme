@@ -1,0 +1,8 @@
+.theme-light {
+
+  --icon-color:         var(--base700);
+  --icon-color-hover:   var(--base800);
+  --icon-color-active:  var(--base800);
+  --icon-color-focused: var(--base800);
+
+}

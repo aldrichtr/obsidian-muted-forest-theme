@@ -1,0 +1,10 @@
+.dummy {
+
+  --corner-shape: round;
+  --radius-s:     4px;
+  --radius-m:     8px;
+  --radius-l:     12px;
+  --radius-xl:    24px;
+
+  --border-width: 1px;
+}
